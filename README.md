@@ -12,27 +12,41 @@ Soru-cevap setlerini ders ders metin olarak (toplu veya tek tek) ekleyip çalı�
 
 ## Soru metni formatı
 
+Flash kartlar ve quiz soruları **ayrı ayrı** eklenir; flash karta eklenen sorular quizde çıkmaz.
+
+**Flash kart:**
 ```
 Soru 1: ... ne ad verilir? Cevap: Veri.
 Soru: ... ne denir?
 Cevap: Enformasyon.
 ```
 
-- Her soru satır başında `Soru:` / `Soru 1:` ile başlar, cevap `Cevap:` ile verilir (aynı ya da alt satırda).
-- Birden fazla dersi tek seferde eklemek için ana sayfadaki **Toplu içe aktar**'da her dersin başına
-  `Ders: Ders Adı` satırı yazın. Örnek: [`ornekler/ornek-sorular.txt`](ornekler/ornek-sorular.txt)
-- Metni yapıştırabilir veya `.txt` dosyası seçebilirsiniz.
+**Quiz (çoktan seçmeli):** "Cevap:" satırı quizde gösterilmez, sadece doğru şıkkı belirler.
+```
+Soru 1: ... azalmaya ne ad verilir?
+A) Tüketici fazlası
+B) Dara kaybı
+C) Üretici fazlası
+D) Fırsat maliyeti
+Cevap: B
+```
+
+- Cevap; harf (`Cevap: B`), harf ve metin (`Cevap: B) Dara kaybı`) ya da şıkkın metni olabilir. 2 ile 8 arası şık olabilir.
+- Birden fazla dersi tek seferde eklemek için ana sayfadaki **Toplu içe aktar**'ı kullan ve her dersin başına
+  `Ders: Ders Adı` yaz. Örnek: [`ornekler/ornek-sorular.txt`](ornekler/ornek-sorular.txt)
+- Metni yapıştırabilir veya `.txt` / `.docx` / `.doc` dosyası seçebilirsin.
 
 ## Özellikler
 
-- **Flash kart:** Dokununca çevrilen kartlar, “Bildim / Bilmedim”, kaydırma hareketi, cevap→soru modu,
-  tur sonunda bilinmeyenleri tekrar çalışma.
-- **Quiz:** Çoktan seçmeli (şıklar dersin diğer cevaplarından otomatik), yazılı (küçük yazım hataları ve
-  Türkçe karakter farkları tolere edilir) veya karışık; yanlışları tekrar çözme.
-- **Takip:** Üst üste 3 kez doğru bilinen soru “öğrenildi” sayılır. “Zor olanlar”, “Öğrenilmemiş”,
-  “Hiç çalışılmamış” filtreleri.
-- Tüm dersleri karışık çalışma, soru arama/düzenleme/silme, dersi metin olarak dışa aktarma.
-- **Yedek:** Ayarlar → Yedek al / geri yükle (telefon ↔ tablet aktarımı için).
+- **Flash kart:** Dokununca çevrilen kartlar, sağ üstte kart numarası/toplam, “Bildim / Bilmedim”, kaydırma hareketi,
+  cevap→soru modu, tur sonunda bilinmeyenleri tekrar çalışma.
+- **Quiz:** Kendi yazdığın çoktan seçmeli sorular, istersen şıkları karıştırma, yanlışları tekrar çözme.
+- **Özet:** Her derse bir veya birden çok özet (.docx, .doc, .txt, .md, .json). Başlıklar, kalın yazılar, listeler ve tablolar
+  korunur. Yazı boyutu ayarı, içindekiler, özet içinde arama, okuma ilerleme çubuğu; kaldığın yer hatırlanır.
+- **Takip:** Üst üste 3 kez doğru bilinen soru “öğrenildi” sayılır. “Zor olanlar”, “Öğrenilmemiş” ve
+  “Hiç çalışılmamış” filtreleri var.
+- Tüm dersleri karışık çalışma, soru arama/düzenleme/silme, soruları metin olarak dışa aktarma.
+- **Yedek:** Ayarlar → Yedek al / geri yükle (telefon ↔ tablet aktarımı için; özetler dahil).
 - Telefon ve tablet uyumlu, karanlık mod destekli.
 
 ## Geliştirici notu

@@ -59,8 +59,7 @@ public class MainActivity extends Activity {
                 fileCallback = callback;
                 Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                 i.addCategory(Intent.CATEGORY_OPENABLE);
-                i.setType("*/*");
-                i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"text/plain", "application/json", "application/octet-stream", "text/*"});
+                i.setType("*/*"); // tüm dosyalar (docx, doc, txt, json); uzantıyı uygulama kontrol eder
                 try {
                     startActivityForResult(Intent.createChooser(i, "Dosya seç"), REQ_OPEN);
                 } catch (Exception e) {
