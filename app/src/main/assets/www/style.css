@@ -1,0 +1,187 @@
+:root {
+  --bg: #f4f5fb;
+  --card: #ffffff;
+  --text: #1c1d29;
+  --muted: #6b6f85;
+  --border: #e2e4ef;
+  --primary: #4f46e5;
+  --primary-soft: #eceafd;
+  --ok: #16a34a;
+  --ok-soft: #dcfce7;
+  --bad: #dc2626;
+  --bad-soft: #fee2e2;
+  --warn: #d97706;
+  --shadow: 0 2px 10px rgba(20, 20, 60, .07);
+  --radius: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12131a;
+    --card: #1d1f2b;
+    --text: #eceef7;
+    --muted: #9a9eb5;
+    --border: #2d3042;
+    --primary: #818cf8;
+    --primary-soft: #2a2c4a;
+    --ok: #4ade80;
+    --ok-soft: #173525;
+    --bad: #f87171;
+    --bad-soft: #3d1c1f;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px; line-height: 1.45;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#app { max-width: 920px; margin: 0 auto; padding: 0 14px 40px; }
+
+/* Üst çubuk */
+.topbar { display: flex; align-items: center; gap: 8px; padding: 14px 0 10px; position: sticky; top: 0; background: var(--bg); z-index: 5; }
+.topbar h1 { font-size: 21px; margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.icon-btn { border: 0; background: var(--card); color: var(--text); width: 44px; height: 44px; border-radius: 12px; font-size: 21px; box-shadow: var(--shadow); cursor: pointer; flex: none; }
+
+/* Genel */
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.center { text-align: center; }
+.panel { background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; border: 1px solid var(--border); }
+.panel h2 { font-size: 17px; margin: 0 0 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.row > .grow { flex: 1; }
+.stack > * + * { margin-top: 10px; }
+
+.btn {
+  border: 0; border-radius: 12px; padding: 13px 16px; font-size: 16px; font-weight: 600;
+  background: var(--primary-soft); color: var(--primary); cursor: pointer; font-family: inherit;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+}
+.btn.primary { background: var(--primary); color: #fff; }
+.btn.ok { background: var(--ok); color: #fff; }
+.btn.bad { background: var(--bad); color: #fff; }
+.btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.btn.danger { background: var(--bad-soft); color: var(--bad); }
+.btn.block { width: 100%; }
+.btn:disabled { opacity: .45; }
+
+.big-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.big-action {
+  border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: var(--radius);
+  padding: 18px 14px; text-align: left; box-shadow: var(--shadow); cursor: pointer; font-family: inherit; font-size: 16px;
+}
+.big-action .ico { font-size: 28px; display: block; margin-bottom: 6px; }
+.big-action b { display: block; font-size: 17px; }
+.big-action span.muted { font-size: 13px; }
+
+/* Ders listesi */
+.course-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+@media (min-width: 600px) { .course-grid { grid-template-columns: 1fr 1fr; } }
+.course-tile {
+  background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+  border: 1px solid var(--border); border-left: 6px solid var(--c, var(--primary)); cursor: pointer;
+}
+.course-tile b { font-size: 18px; display: block; margin-bottom: 2px; overflow-wrap: anywhere; }
+.bar { height: 8px; border-radius: 6px; background: var(--border); overflow: hidden; margin-top: 10px; }
+.bar > i { display: block; height: 100%; background: var(--c, var(--ok)); border-radius: 6px; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+.stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 6px; text-align: center; }
+.stat b { display: block; font-size: 22px; }
+.stat span { font-size: 12px; color: var(--muted); }
+
+/* Seçim çipleri */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 999px;
+  padding: 9px 15px; font-size: 15px; cursor: pointer; font-family: inherit;
+}
+.chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.field-label { font-size: 14px; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
+.field-label:first-child { margin-top: 0; }
+
+textarea, input[type=text], input[type=search] {
+  width: 100%; border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 12px;
+  padding: 12px; font-size: 16px; font-family: inherit;
+}
+textarea { min-height: 220px; resize: vertical; }
+textarea:focus, input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+label.check { display: flex; gap: 10px; align-items: center; font-size: 15px; margin-top: 10px; }
+label.check input { width: 20px; height: 20px; }
+
+/* Flash kart */
+.progress-line { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.flash-wrap { perspective: 1400px; margin: 6px 0 16px; }
+.flash {
+  position: relative; min-height: 46vh; transform-style: preserve-3d; transition: transform .45s ease; cursor: pointer;
+}
+.flash.flipped { transform: rotateY(180deg); }
+.flash .face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: var(--card); border-radius: 22px; box-shadow: var(--shadow); border: 1px solid var(--border);
+  padding: 26px 22px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  overflow-y: auto;
+}
+.flash .face.back { transform: rotateY(180deg); border-color: var(--ok); }
+.flash .face .tag { position: absolute; top: 14px; left: 18px; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.flash .face .course-name { position: absolute; top: 14px; right: 18px; font-size: 12px; color: var(--muted); max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flash .face .txt { font-size: 21px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.flash .face.back .txt { font-size: 25px; font-weight: 700; color: var(--ok); }
+.flash .face .hint { position: absolute; bottom: 14px; font-size: 13px; color: var(--muted); }
+.flash.swipe-left { transform: translateX(-120%) rotate(-8deg); opacity: 0; transition: transform .25s, opacity .25s; }
+.flash.swipe-right { transform: translateX(120%) rotate(8deg); opacity: 0; transition: transform .25s, opacity .25s; }
+.flash-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.flash-btns .btn { min-height: 58px; font-size: 17px; }
+
+/* Quiz */
+.q-text { font-size: 20px; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+.options { display: grid; gap: 10px; margin-top: 16px; }
+@media (min-width: 760px) { .options { grid-template-columns: 1fr 1fr; } }
+.opt {
+  text-align: left; border: 2px solid var(--border); background: var(--card); color: var(--text);
+  border-radius: 14px; padding: 14px 16px; font-size: 17px; cursor: pointer; font-family: inherit; display: flex; gap: 12px; align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.opt .letter { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+.opt.correct { border-color: var(--ok); background: var(--ok-soft); }
+.opt.correct .letter { background: var(--ok); color: #fff; }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.wrong .letter { background: var(--bad); color: #fff; }
+.opt:disabled { cursor: default; }
+.feedback { margin-top: 14px; padding: 14px; border-radius: 14px; font-size: 16px; }
+.feedback.ok { background: var(--ok-soft); color: var(--ok); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.feedback b.ans { color: var(--text); }
+.score-circle {
+  width: 150px; height: 150px; border-radius: 50%; margin: 10px auto 14px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; background: conic-gradient(var(--ok) calc(var(--p) * 1%), var(--bad-soft) 0);
+}
+.score-circle > div { width: 118px; height: 118px; border-radius: 50%; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.score-circle b { font-size: 32px; }
+
+/* Soru listesi */
+.qa-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }
+.qa-item .q { font-weight: 600; overflow-wrap: anywhere; }
+.qa-item .a { color: var(--ok); margin-top: 4px; overflow-wrap: anywhere; }
+.qa-item .meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.review-item { border-left: 4px solid var(--bad); }
+.preview-list { max-height: 300px; overflow-y: auto; margin-top: 10px; }
+
+/* Modal */
+.modal-back { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal { background: var(--card); color: var(--text); border-radius: 20px; padding: 20px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; }
+.modal h3 { margin: 0 0 12px; }
+.modal textarea { min-height: 110px; }
+.modal .row { justify-content: flex-end; margin-top: 16px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: #222433; color: #fff; padding: 12px 18px; border-radius: 12px; z-index: 60; max-width: 90vw; font-size: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+.empty { text-align: center; padding: 40px 10px; }
+.empty .ico { font-size: 54px; }
+code, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+.example { background: var(--bg); border-radius: 10px; padding: 10px; white-space: pre-wrap; font-size: 13px; border: 1px dashed var(--border); }

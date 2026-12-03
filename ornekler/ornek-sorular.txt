@@ -1,0 +1,11 @@
+Ders: Yönetim Bilişim Sistemleri
+Soru 1: Çeşitli sembol, harf, rakam ve işaretlerle temsil edilen, bilgi işleme sürecinin temel ham maddesi olan işlenmemiş gerçeklere ne ad verilir? Cevap: Veri.
+Soru 2: Yöneticilerin kararları için gerçek bir değer taşıyan, işlenmiş, düzenlenmiş, ilişkilendirilmiş ve anlam katılmış verilere ne denir? Cevap: Enformasyon.
+
+Ders: E-Ticaret
+Soru: Bir e-ticaret faaliyetinde somut bir malın (örneğin mobilya veya giysi) internetten sipariş verilip teslimatının geleneksel fiziksel yollarla yapılması hangi e-ticaret türüne örnektir? Cevap: Dolaylı e-ticaret.
+Soru: Herhangi bir altyapı, web sitesi veya e-ticaret ekibi kurma maliyeti altına girmeden, Instagram veya Facebook gibi platformlar üzerinden doğrudan satış yapılarak yürütülen ticaret modeline ne ad verilir? Cevap: Sosyal Ticaret (S-Ticaret).
+
+Ders: Mikro İktisat
+Soru: Tam rekabetçi duruma nazaran rekabetin kısıtlandığı durumlarda toplam fazlada meydana gelen azalmaya ne ad verilir?
+Cevap: Dara kaybı.

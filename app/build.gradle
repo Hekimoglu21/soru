@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+// APK her seferinde aynı anahtarla imzalanır; böylece yeni sürüm eskisinin üzerine
+// kurulur ve veriler silinmez. Anahtar depoda DEĞİL, GitHub Secrets'ta durur
+// (SIGNING_KEYSTORE_BASE64, SIGNING_PASSWORD); CI bunu dosyaya açar.
+// Anahtar yoksa (ör. yerel derleme) standart debug anahtarı kullanılır.
+def ksFile = System.getenv('SIGNING_KEYSTORE_PATH')
+def ksPass = System.getenv('SIGNING_PASSWORD')
+def hasKey = ksFile && ksPass && file(ksFile).exists()
+
+android {
+    namespace 'com.soru.tekrar'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.soru.tekrar'
+        minSdk 24
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName "1.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+
+    signingConfigs {
+        if (hasKey) sabit {
+            storeFile file(ksFile)
+            storePassword ksPass
+            keyAlias 'soru'
+            keyPassword ksPass
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig hasKey ? signingConfigs.sabit : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
